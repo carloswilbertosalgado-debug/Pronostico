@@ -37,6 +37,36 @@
   .locked { filter:blur(5px); user-select:none; margin-bottom:10px; }
   .btn { display:block; width:100%; background:#8b5cf6; color:#fff; border:none; padding:14px; border-radius:8px; font-size:16px; text-align:center; text-decoration:none; margin-top:12px; font-weight:bold; }
   .btn-wa { background:#25D366; color:#fff; }
+  .tag { fon<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pronósticos Deportivos</title>
+<script src="https://www.qvapay.com/miniapps/sdk-sim.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background:#0f172a; color:#fff; margin:0; padding:20px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+  h1 { color:#22c55e; margin:0; font-size:22px; }
+  .menu-btn { background:#1e293b; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 14px; font-size:22px; cursor:pointer; line-height:1; }
+  .menu-panel { display:none; background:#1e293b; border:1px solid #334155; border-radius:12px; padding:16px; margin-bottom:16px; }
+  .menu-panel.open { display:block; }
+  .menu-panel h2 { color:#22c55e; margin-top:0; font-size:18px; border-bottom:1px solid #334155; padding-bottom:8px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:12px 0; }
+  .stat-box { background:#0f172a; border-radius:8px; padding:10px; text-align:center; }
+  .stat-num { font-size:20px; font-weight:bold; color:#22c55e; }
+  .stat-label { font-size:12px; color:#94a3b8; }
+  .hist-item { background:#0f172a; border-radius:8px; padding:10px; margin-bottom:8px; font-size:13px; border-left:4px solid #22c55e; }
+  .hist-item.lost { border-left-color:#ef4444; }
+  .badge-win { color:#22c55e; font-weight:bold; }
+  .badge-lost { color:#ef4444; font-weight:bold; }
+  .card { background:#1e293b; border-radius:12px; padding:16px; margin-bottom:16px; }
+  .free { border-left:4px solid #22c55e; }
+  .vip { border-left:4px solid #eab308; }
+  .locked { filter:blur(5px); user-select:none; margin-bottom:10px; }
+  .btn { display:block; width:100%; background:#8b5cf6; color:#fff; border:none; padding:14px; border-radius:8px; font-size:16px; text-align:center; text-decoration:none; margin-top:12px; font-weight:bold; }
+  .btn-wa { background:#25D366; color:#fff; }
   .tag { font-size:12px; background:#22c55e; color:#0f172a; font-weight:bold; padding:2px 8px; border-radius:6px; display:inline-block; margin-bottom:6px; }
   .nota { font-size:13px; color:#94a3b8; margin-top:8px; line-height:1.4; }
 </style>
@@ -48,7 +78,6 @@
     <button class="menu-btn" onclick="toggleMenu()">☰</button>
   </div>
 
-  <!-- MENÚ DESPLEGABLE CON ESTADÍSTICAS -->
   <div id="menuPanel" class="menu-panel">
     <h2>📊 Estadísticas Gratis</h2>
     <div class="stats-grid">
@@ -69,47 +98,37 @@
         <div class="stat-label">Perdidos</div>
       </div>
     </div>
-
     <h3 style="font-size:14px; color:#94a3b8; margin:14px 0 8px;">Historial reciente:</h3>
     <div id="historialLista"></div>
   </div>
 
-  <!-- PRONÓSTICO GRATIS (1) -->
   <div class="card free">
     <span class="tag">GRATIS</span>
-    <h3>Real Madrid vs Barcelona</h3>
+    <h3>Sagaing United vs Yangon United</h3>
     <p><strong>Pick:</strong> Más de 2.5 goles</p>
     <p>Cuota aprox: 1.85</p>
   </div>
 
-  <!-- BLOQUE VIP -->
   <div class="card vip">
     <h3>🔒 Pronósticos VIP (Pago)</h3>
     <div class="locked">
       <p>Contenido exclusivo para suscriptores VIP</p>
       <p>Picks diarios enviados por WhatsApp privado</p>
     </div>
-
     <a class="btn" href="https://www.qvapay.com/payme/carloswilbertosalgado?link=vip-pronosticos" target="_blank">
       Desbloquear VIP con QvaPay
     </a>
-
     <a class="btn btn-wa" href="https://wa.me/5351895609?text=Hola%2C%20ya%20pagu%C3%A9%20la%20suscripci%C3%B3n%20VIP%20de%20pron%C3%B3sticos.%20Te%20env%C3%ADo%20el%20comprobante." target="_blank">
       Ya pagué: enviar comprobante por WhatsApp
     </a>
-
     <p class="nota">
       Al pagar, pulsa el botón verde para enviarme el comprobante a mi WhatsApp (+53 51895609) y te envío los pronósticos VIP.
     </p>
   </div>
 
 <script>
-  // ====================================================
-  // AQUÍ EDITAS EL HISTORIAL DE TUS PRONÓSTICOS GRATIS
-  // Pon GANADO o PERDIDO según el resultado real.
-  // ====================================================
   const historialGratis = [
-    { partido: "Real Madrid vs Barcelona", pick: "Más de 2.5 goles", resultado: "GANADO" },
+    { partido: "Sagaing United vs Yangon United", pick: "Más de 2.5 goles", resultado: "GANADO" },
     { partido: "Manchester City vs Liverpool", pick: "Ambos marcan", resultado: "GANADO" },
     { partido: "Bayern vs Dortmund", pick: "Gana Bayern", resultado: "PERDIDO" }
   ];
@@ -123,7 +142,6 @@
     const ganados = historialGratis.filter(x => x.resultado === "GANADO").length;
     const perdidos = total - ganados;
     const pct = total > 0 ? Math.round((ganados / total) * 100) : 0;
-
     document.getElementById('totalPicks').innerText = total;
     document.getElementById('ganados').innerText = ganados;
     document.getElementById('perdidos').innerText = perdidos;
@@ -135,13 +153,11 @@
       const div = document.createElement('div');
       const esGanado = item.resultado === "GANADO";
       div.className = 'hist-item' + (esGanado ? '' : ' lost');
-      div.innerHTML = `<strong>${item.partido}</strong><br>
-        Pick: ${item.pick}<br>
+      div.innerHTML = `<strong>${item.partido}</strong><br>Pick: ${item.pick}<br>
         <span class="${esGanado ? 'badge-win' : 'badge-lost'}">${item.resultado}</span>`;
       cont.appendChild(div);
     });
   }
-
   cargarEstadisticas();
 </script>
 </body>
