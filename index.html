@@ -7,14 +7,197 @@
 <script src="https://www.qvapay.com/miniapps/sdk-sim.js"></script>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: Arial, sans-serif; background:#0f172a; color:#fff; margin:0; padding:20px; }
+  body { font-family: Arial, sans-serif; background:#0f172a; color:#fff; margin:0; padding:20px 20px 110px; overflow-x:hidden; }
   .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
   .top-left { display:flex; align-items:center; gap:8px; }
   h1 { color:#22c55e; margin:0; font-size:20px; }
   .icon-btn { background:#1e293b; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 12px; font-size:18px; cursor:pointer; line-height:1; }
+
+  /* BOTÓN CONCURSO ARRIBA */
+  .btn-concurso-top {
+    background: linear-gradient(135deg, #f59e0b, #fde047, #f59e0b);
+    background-size: 200% 200%;
+    animation: gradiente 3s ease infinite, pulso 1.8s infinite;
+    color: #0f172a;
+    font-weight: 900;
+    font-size: 14px;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  @keyframes gradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes pulso {
+    0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.8); }
+    70% { box-shadow: 0 0 0 12px rgba(250, 204, 21, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
+  }
+
+  /* CARTEL GIGANTE DEL CONCURSO */
+  .concurso-banner {
+    position: relative;
+    background: linear-gradient(145deg, #172554, #0f172a 60%, #1e1b4b);
+    border-radius: 16px;
+    padding: 3px;
+    margin-bottom: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(250, 204, 21, 0.4);
+  }
+  .concurso-inner {
+    background: radial-gradient(circle at top right, rgba(250,204,21,0.12), transparent 45%), #0f172a;
+    border-radius: 13px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+  }
+  .cb-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+    animation: latido 1.2s infinite;
+  }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .cb-title { font-size: 21px; font-weight: 900; color: #fde047; margin: 4px 0; text-shadow: 0 0 12px rgba(250,204,21,0.5); }
+  .cb-partido { font-size: 15px; color: #fff; font-weight: bold; margin: 6px 0 2px; }
+  .cb-pregunta { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+
+  .cb-prize-box {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+  }
+  .cb-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 8px 12px;
+    flex: 1;
+  }
+  .cb-box-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; font-weight: bold; }
+  .cb-box-num { font-size: 18px; font-weight: 900; color: #22c55e; }
+  .cb-box-num.gold { color: #facc15; }
+
+  .cb-timer {
+    background: #111827;
+    border: 1px solid #f59e0b;
+    border-radius: 10px;
+    padding: 8px;
+    margin: 10px 0;
+    font-weight: bold;
+    font-size: 14px;
+    color: #fde047;
+  }
+  .cb-timer span { font-family: monospace; font-size: 16px; color:#fff; }
+
+  .cb-progress-wrap {
+    background: #1e293b;
+    height: 14px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+    border: 1px solid #334155;
+  }
+  .cb-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f59e0b, #fde047, #22c55e);
+    transition: width 0.8s ease;
+  }
+  .cb-progress-text { font-size: 11px; color: #94a3b8; margin-bottom: 8px; }
+
+  /* CINTA ANIMADA */
+  .ticker-wrap {
+    overflow: hidden;
+    background: #0b1120;
+    border-radius: 8px;
+    padding: 6px 0;
+    margin: 10px 0;
+    border: 1px dashed #334155;
+  }
+  .ticker {
+    display: inline-block;
+    white-space: nowrap;
+    animation: mover 18s linear infinite;
+    font-size: 12px;
+    color: #facc15;
+    font-weight: bold;
+  }
+  @keyframes mover {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  .cb-steps {
+    display: flex;
+    justify-content: space-around;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .cb-step {
+    background: #1e293b;
+    border-radius: 8px;
+    padding: 8px 4px;
+    flex: 1;
+    font-size: 11px;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+  }
+  .cb-step b { display: block; color: #fde047; font-size: 14px; margin-bottom: 2px; }
+
+  .cb-cta {
+    display: block;
+    background: linear-gradient(135deg, #f59e0b, #facc15);
+    color: #0f172a;
+    font-weight: 900;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    text-decoration: none;
+    margin-top: 8px;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+  }
+
+  /* BARRA FLOTANTE INFERIOR */
+  .floating-concurso {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    background: linear-gradient(90deg, #f59e0b, #facc15);
+    color: #0f172a;
+    font-weight: 900;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    z-index: 999;
+    cursor: pointer;
+    font-size: 14px;
+    border: 2px solid #fff3b0;
+  }
+
   .menu-panel { display:none; background:#1e293b; border:1px solid #334155; border-radius:12px; padding:16px; margin-bottom:16px; }
   .menu-panel.open { display:block; }
   .menu-panel h2 { color:#22c55e; margin-top:0; font-size:18px; border-bottom:1px solid #334155; padding-bottom:8px; }
+  #concursoPanel { border:2px solid #facc15; background:#111827; }
+  #concursoPanel h2 { color:#facc15; border-bottom-color:#334155; }
+
   .stats-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; margin:12px 0; }
   .stat-box { background:#0f172a; border-radius:8px; padding:10px; text-align:center; }
   .stat-num { font-size:20px; font-weight:bold; color:#22c55e; }
@@ -23,6 +206,7 @@
   .hist-item.lost { border-left-color:#ef4444; }
   .badge-win { color:#22c55e; font-weight:bold; }
   .badge-lost { color:#ef4444; font-weight:bold; }
+
   .card { background:#1e293b; border-radius:12px; padding:16px; margin-bottom:16px; }
   .free { border-left:4px solid #22c55e; }
   .vip { border-left:4px solid #eab308; }
@@ -39,19 +223,63 @@
 
   <div class="topbar">
     <div class="top-left">
-      <button class="icon-btn" onclick="toggleConcurso()">🏆</button>
+      <button class="icon-btn btn-concurso-top" onclick="abrirConcurso()">🏆 Concurso</button>
       <h1>⚽ Pronósticos VIP</h1>
     </div>
     <button class="icon-btn" onclick="toggleMenu()">☰</button>
   </div>
 
-  <!-- PANEL CONCURSO DE HABILIDAD -->
+  <!-- CARTEL NIVEL PRO DEL CONCURSO -->
+  <div class="concurso-banner" onclick="abrirConcurso()">
+    <div class="concurso-inner">
+      <div class="cb-live">🔴 CONCURSO ABIERTO • PLAZAS LIMITADAS</div>
+      <div class="cb-title">🏆 CONCURSO DE HABILIDAD</div>
+      <div class="cb-partido" id="cbPartido">Frosinone vs Roma</div>
+      <div class="cb-pregunta" id="cbPregunta">¿Cuántos remates totales tendrá el partido?</div>
+
+      <div class="cb-prize-box">
+        <div class="cb-box">
+          <div class="cb-box-label">Entrada</div>
+          <div class="cb-box-num" id="cbEntrada">1.00 USDT</div>
+        </div>
+        <div class="cb-box">
+          <div class="cb-box-label">Bote Actual</div>
+          <div class="cb-box-num" id="cbBote">16.00 USDT</div>
+        </div>
+        <div class="cb-box">
+          <div class="cb-box-label">Ganador Neto</div>
+          <div class="cb-box-num gold" id="cbPremio">13.60 USDT</div>
+        </div>
+      </div>
+
+      <div class="cb-timer">⏳ Cierra en: <span id="cbTimer">00d 00h 00m 00s</span></div>
+
+      <div class="cb-progress-wrap">
+        <div class="cb-progress-bar" id="cbProgress"></div>
+      </div>
+      <div class="cb-progress-text" id="cbProgressText">16 de 25 participantes</div>
+
+      <div class="ticker-wrap">
+        <div class="ticker" id="cbTicker">🔥 Carlos: 24 remates • 🔥 Luis: 27 remates • 🔥 Ana: 22 remates • 🏆 ¡Gana el más cercano sin pasarse!</div>
+      </div>
+
+      <div class="cb-steps">
+        <div class="cb-step"><b>1️⃣</b>Paga 1 USDT</div>
+        <div class="cb-step"><b>2️⃣</b>Envía comprobante</div>
+        <div class="cb-step"><b>3️⃣</b>Dinos tu número</div>
+      </div>
+
+      <span class="cb-cta">⚡ PARTICIPAR AHORA (1 USDT)</span>
+    </div>
+  </div>
+
+  <!-- PANEL DETALLADO DEL CONCURSO -->
   <div id="concursoPanel" class="menu-panel">
     <h2>🏆 Concurso de Habilidad</h2>
-    <p><strong>Partido:</strong> Frosinone vs Roma</p>
-    <p><strong>Pregunta:</strong> ¿Cuántos remates totales tendrá el Frosinone vs Roma?</p>
-    <p><strong>Entrada:</strong> 1 USDT</p>
-    <p><strong>Premio:</strong> Todo el fondo recaudado menos 15% de comisión.</p>
+    <p><strong>Partido:</strong> <span id="panelPartido">Frosinone vs Roma</span></p>
+    <p><strong>Pregunta:</strong> <span id="panelPregunta">¿Cuántos remates totales tendrá el partido?</span></p>
+    <p><strong>Entrada:</strong> <span id="panelEntrada">1.00 USDT</span></p>
+    <p><strong>Premio actual:</strong> <span id="panelPremio">13.60 USDT</span> (menos 15% de comisión)</p>
 
     <ul class="reglas">
       <li>Cierre: 15 minutos antes del inicio del partido.</li>
@@ -128,7 +356,26 @@
     </p>
   </div>
 
+  <!-- BARRA FLOTANTE -->
+  <div class="floating-concurso" onclick="abrirConcurso()">
+    🏆 Concurso abierto — Bote: <span id="floatBote">16.00 USDT</span> 👉 Participar
+  </div>
+
 <script>
+  // ==========================================================
+  // CONFIGURACIÓN DEL CONCURSO (EDITA SOLO ESTO CADA VEZ)
+  // ==========================================================
+  const CONCURSO = {
+    partido: "Frosinone vs Roma",
+    pregunta: "¿Cuántos remates totales tendrá el partido?",
+    entradaUSDT: 1.00,
+    comisionPct: 15,
+    participantesActuales: 16,
+    metaParticipantes: 25,
+    fechaCierre: "2027-01-03T20:00:00", // Formato: AAAA-MM-DDTHH:MM:SS
+    tickerTexto: "🔥 Carlos: 24 remates • 🔥 Luis: 27 remates • 🔥 Ana: 22 remates • 🏆 ¡Gana el más cercano sin pasarse!"
+  };
+
   const historialGratis = [
     { partido: "Sagaing United vs Yangon United", pick: "Más de 2.5 goles", resultado: "GANADO" },
     { partido: "Manchester City vs Liverpool", pick: "Ambos marcan", resultado: "GANADO" },
@@ -138,8 +385,58 @@
   function toggleMenu() {
     document.getElementById('menuPanel').classList.toggle('open');
   }
-  function toggleConcurso() {
-    document.getElementById('concursoPanel').classList.toggle('open');
+  function abrirConcurso() {
+    const panel = document.getElementById('concursoPanel');
+    panel.classList.add('open');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function pintarConcurso() {
+    const bote = CONCURSO.participantesActuales * CONCURSO.entradaUSDT;
+    const premioNeto = bote * (1 - CONCURSO.comisionPct / 100);
+    const pct = Math.min(100, Math.round((CONCURSO.participantesActuales / CONCURSO.metaParticipantes) * 100));
+
+    document.getElementById('cbPartido').innerText = CONCURSO.partido;
+    document.getElementById('cbPregunta').innerText = CONCURSO.pregunta;
+    document.getElementById('cbEntrada').innerText = CONCURSO.entradaUSDT.toFixed(2) + " USDT";
+    document.getElementById('cbBote').innerText = bote.toFixed(2) + " USDT";
+    document.getElementById('cbPremio').innerText = premioNeto.toFixed(2) + " USDT";
+    document.getElementById('floatBote').innerText = bote.toFixed(2) + " USDT";
+
+    document.getElementById('cbProgress').style.width = pct + "%";
+    document.getElementById('cbProgressText').innerText = CONCURSO.participantesActuales + " de " + CONCURSO.metaParticipantes + " participantes";
+
+    document.getElementById('panelPartido').innerText = CONCURSO.partido;
+    document.getElementById('panelPregunta').innerText = CONCURSO.pregunta;
+    document.getElementById('panelEntrada').innerText = CONCURSO.entradaUSDT.toFixed(2) + " USDT";
+    document.getElementById('panelPremio').innerText = premioNeto.toFixed(2) + " USDT";
+    document.getElementById('cbTicker').innerText = CONCURSO.tickerTexto;
+  }
+
+  function actualizarCuentaAtras() {
+    const cierre = new Date(CONCURSO.fechaCierre).getTime();
+    const ahora = new Date().getTime();
+    let diff = cierre - ahora;
+
+    const el = document.getElementById('cbTimer');
+    if (isNaN(cierre)) {
+      el.innerText = "Abierto";
+      return;
+    }
+    if (diff <= 0) {
+      el.innerText = "¡Últimos minutos / Cerrando!";
+      el.style.color = "#ef4444";
+      return;
+    }
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    diff -= dias * (1000 * 60 * 60 * 24);
+    const horas = Math.floor(diff / (1000 * 60 * 60));
+    diff -= horas * (1000 * 60 * 60);
+    const mins = Math.floor(diff / (1000 * 60));
+    diff -= mins * (1000 * 60);
+    const segs = Math.floor(diff / 1000);
+
+    el.innerText = `${String(dias).padStart(2,'0')}d ${String(horas).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m ${String(segs).padStart(2,'0')}s`;
   }
 
   function cargarEstadisticas() {
@@ -163,6 +460,10 @@
       cont.appendChild(div);
     });
   }
+
+  pintarConcurso();
+  actualizarCuentaAtras();
+  setInterval(actualizarCuentaAtras, 1000);
   cargarEstadisticas();
 </script>
 </body>
